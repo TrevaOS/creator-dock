@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorDock | Launchpad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Bright, plain orange as requested */
+            --brand-orange: #FF4500; 
+            --black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--brand-orange);
+            color: var(--black);
+            font-family: 'Nunito', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Surgena-inspired Logo Styling */
+        .logo-container {
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 85px;
+            font-weight: 800;
+            letter-spacing: -4px;
+            text-transform: lowercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .tagline {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: -10px;
+            margin-bottom: 50px;
+        }
+
+        /* Minimalist Navigation */
+        nav {
+            font-size: 18px;
+            font-weight: 700;
+            max-width: 80%;
+            line-height: 2;
+        }
+
+        nav a {
+            color: var(--black);
+            text-decoration: none;
+            transition: opacity 0.2s;
+            padding: 0 10px;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        .separator {
+            padding: 0 5px;
+            user-select: none;
+        }
+
+        /* Bottom Reference */
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <div class="logo">creatordock</div>
+        <div class="tagline">A TREVA Brand</div>
+    </div>
+
+    <nav>
+        <a href="creatordock-flowchart-v2.html">Work Flow</a>
+        <span class="separator">|</span>
+        <a href="creatordock-terms-and-conditions.html">T&C</a>
+        <span class="separator">|</span>
+        <a href="creatordock-privacy-policy.html">Privacy Policy</a>
+        <span class="separator">|</span>
+        <a href="#">Data Structure</a>
+        <span class="separator">|</span>
+        <a href="#">UI Wireframe</a>
+    </nav>
+
+    <div class="footer">
+        © 2026 Creator Dock
+    </div>
+
+</body>
+</html>

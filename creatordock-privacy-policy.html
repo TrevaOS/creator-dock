@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorDock -- Privacy Policy</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-100: #f4f4f4;
+    --gray-200: #e0e0e0;
+    --gray-600: #555;
+    --font-main: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  body {
+    background: #f8f8f6;
+    color: var(--black);
+    font-family: var(--font-main);
+    font-size: 13.5px;
+    line-height: 1.75;
+    padding: 56px 40px 100px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  .doc-header {
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .doc-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 10px;
+  }
+  .doc-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .doc-meta { font-family: var(--font-mono); font-size: 11px; color: var(--gray-600); letter-spacing: 0.05em; }
+
+  .toc { border: 1.5px solid var(--black); background: var(--white); padding: 20px 24px; margin-bottom: 48px; }
+  .toc-title { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-200); }
+  .toc-item { font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid var(--gray-100); display: flex; gap: 12px; }
+  .toc-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--gray-600); min-width: 26px; flex-shrink: 0; padding-top: 2px; }
+
+  .section { margin-bottom: 44px; padding-bottom: 44px; border-bottom: 1px solid var(--gray-200); }
+  .section:last-of-type { border-bottom: none; }
+  .section-num { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 6px; }
+  .section-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1.5px solid var(--black); }
+  .section-body p { margin-bottom: 14px; color: #222; }
+  .section-body p:last-child { margin-bottom: 0; }
+  .sub-heading { font-size: 13px; font-weight: 700; margin: 20px 0 8px; font-family: var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--black); }
+  .clause-list { list-style: none; padding: 0; margin: 10px 0 16px; }
+  .clause-list li { padding: 6px 0 6px 20px; position: relative; font-size: 13px; border-bottom: 1px solid var(--gray-100); color: #333; line-height: 1.6; }
+  .clause-list li:last-child { border-bottom: none; }
+  .clause-list li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; background: var(--black); }
+  .callout { background: var(--black); color: var(--white); padding: 14px 18px; font-size: 12.5px; margin: 16px 0; font-weight: 500; border-left: 4px solid var(--white); }
+  .callout.light { background: var(--gray-100); color: var(--black); border-left: 4px solid var(--black); }
+
+  .data-table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--black); margin: 16px 0; }
+  .data-table th { background: var(--black); color: var(--white); padding: 10px 14px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; border-right: 1px solid #444; }
+  .data-table td { padding: 9px 14px; font-size: 12px; border-bottom: 1px solid var(--gray-200); border-right: 1px solid var(--gray-200); vertical-align: top; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table th:last-child, .data-table td:last-child { border-right: none; }
+
+  .doc-footer { text-align: center; margin-top: 64px; padding-top: 24px; border-top: 2px solid var(--black); font-family: var(--font-mono); font-size: 10px; color: var(--gray-600); letter-spacing: 0.1em; }
+  .doc-footer strong { color: var(--black); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="doc-header">
+    <div class="doc-label">Legal Document</div>
+    <div class="doc-title">Privacy Policy</div>
+    <div class="doc-meta">CreatorDock Platform &nbsp;|&nbsp; Effective Date: [Insert Date] &nbsp;|&nbsp; Version 1.0</div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-item"><span class="toc-num">01</span>Introduction and Scope</div>
+    <div class="toc-item"><span class="toc-num">02</span>What Personal Data We Collect</div>
+    <div class="toc-item"><span class="toc-num">03</span>How We Collect Your Data</div>
+    <div class="toc-item"><span class="toc-num">04</span>Why We Collect and Use Your Data (Purpose and Legal Basis)</div>
+    <div class="toc-item"><span class="toc-num">05</span>Deal Chat Data and Proof Storage</div>
+    <div class="toc-item"><span class="toc-num">06</span>Verification and KYC Data</div>
+    <div class="toc-item"><span class="toc-num">07</span>Analytics and Social API Data</div>
+    <div class="toc-item"><span class="toc-num">08</span>Payment and Financial Data</div>
+    <div class="toc-item"><span class="toc-num">09</span>Ratings, Reviews, and Points Data</div>
+    <div class="toc-item"><span class="toc-num">10</span>Flex Earnings and Public Profile Data</div>
+    <div class="toc-item"><span class="toc-num">11</span>How We Share Your Data</div>
+    <div class="toc-item"><span class="toc-num">12</span>Data Retention Policy</div>
+    <div class="toc-item"><span class="toc-num">13</span>Cookies and Tracking Technologies</div>
+    <div class="toc-item"><span class="toc-num">14</span>International Data Transfers</div>
+    <div class="toc-item"><span class="toc-num">15</span>Your Rights as a Data Subject</div>
+    <div class="toc-item"><span class="toc-num">16</span>Data Security</div>
+    <div class="toc-item"><span class="toc-num">17</span>Children's Privacy</div>
+    <div class="toc-item"><span class="toc-num">18</span>Third-Party Links and Services</div>
+    <div class="toc-item"><span class="toc-num">19</span>Changes to This Privacy Policy</div>
+    <div class="toc-item"><span class="toc-num">20</span>Contact and Data Controller Information</div>
+  </div>
+
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <div class="section-title">Introduction and Scope</div>
+    <div class="section-body">
+      <p>CreatorDock ("we", "us", "our") is committed to protecting the personal data of all individuals and entities who use our platform. This Privacy Policy explains what data we collect, why we collect it, how it is used and stored, and what your rights are in relation to that data.</p>
+      <p>This Policy applies to all users of the CreatorDock platform, including Influencers, Brands, and any visitors to our website or mobile application. It covers all contexts of use, including account registration, job posting, deal chat communications, payment processing, analytics, and dispute resolution.</p>
+      <div class="callout">By using CreatorDock, you agree to the collection and use of your data as described in this Privacy Policy. If you do not agree, please stop using the platform and contact us to request account deletion.</div>
+      <p>This policy uses the terms defined in the Terms and Conditions document. Where this Policy refers to "jobs," "deal chat," "verification," or "points," those terms carry the meanings defined in the Terms and Conditions.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <div class="section-title">What Personal Data We Collect</div>
+    <div class="section-body">
+      <p>The categories of personal data we collect depend on your role (Influencer or Brand) and how you use the platform.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Examples of Data Collected</th>
+            <th>Who It Applies To</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Identity Data</strong></td>
+            <td>Full name, display name, profile photo, date of birth</td>
+            <td>All users</td>
+          </tr>
+          <tr>
+            <td><strong>Contact Data</strong></td>
+            <td>Email address, phone number (optional)</td>
+            <td>All users</td>
+          </tr>
+          <tr>
+            <td><strong>Profile Data</strong></td>
+            <td>Bio, niche, location, social media links, portfolio, services offered, pricing, profile widgets</td>
+            <td>Influencers</td>
+          </tr>
+          <tr>
+            <td><strong>Company Data</strong></td>
+            <td>Company name, business registration number, industry, company description, campaign configuration</td>
+            <td>Brands</td>
+          </tr>
+          <tr>
+            <td><strong>Authentication Data</strong></td>
+            <td>Hashed passwords, Google OAuth tokens, session tokens</td>
+            <td>All users</td>
+          </tr>
+          <tr>
+            <td><strong>Social API Data</strong></td>
+            <td>Follower counts, engagement rates, post reach, audience demographics (age, gender, location), platform-specific analytics (Instagram, YouTube, etc.)</td>
+            <td>Influencers (voluntarily connected)</td>
+          </tr>
+          <tr>
+            <td><strong>KYC / Verification Data</strong></td>
+            <td>Government-issued ID documents, bank account details (for payout), business registration certificates</td>
+            <td>Users requesting Verified Badge</td>
+          </tr>
+          <tr>
+            <td><strong>Deal and Job Data</strong></td>
+            <td>Job postings, deliverables, timelines, agreements, reschedule logs, delivery status</td>
+            <td>All active users</td>
+          </tr>
+          <tr>
+            <td><strong>Chat and Communication Data</strong></td>
+            <td>All messages, shared files, images, and documents within deal chat rooms</td>
+            <td>All users in active deals</td>
+          </tr>
+          <tr>
+            <td><strong>Financial Data</strong></td>
+            <td>Transaction amounts, escrow status, payout dates, invoice records, platform fee deductions</td>
+            <td>All users involved in paid jobs</td>
+          </tr>
+          <tr>
+            <td><strong>Rating and Review Data</strong></td>
+            <td>Star ratings given and received, written review text, review timestamps</td>
+            <td>All users completing jobs</td>
+          </tr>
+          <tr>
+            <td><strong>Points and Tier Data</strong></td>
+            <td>Points balance, tier level, points history log (earned, spent, deducted)</td>
+            <td>All users</td>
+          </tr>
+          <tr>
+            <td><strong>Earnings Data (if Flex enabled)</strong></td>
+            <td>Aggregated total earnings figure visible on public profile (only if user enables Flex Earnings)</td>
+            <td>Influencers (opt-in)</td>
+          </tr>
+          <tr>
+            <td><strong>Dispute Data</strong></td>
+            <td>Dispute reason, submitted evidence, investigation notes, resolution outcome</td>
+            <td>Users involved in disputes</td>
+          </tr>
+          <tr>
+            <td><strong>Technical and Usage Data</strong></td>
+            <td>IP address, browser type, device type, pages visited, session duration, referring URL</td>
+            <td>All users (collected automatically)</td>
+          </tr>
+          <tr>
+            <td><strong>Cookie Data</strong></td>
+            <td>Session cookies, preference cookies, analytics cookies</td>
+            <td>All website/app visitors</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <div class="section-title">How We Collect Your Data</div>
+    <div class="section-body">
+      <div class="sub-heading">3.1 Directly From You</div>
+      <ul class="clause-list">
+        <li>When you register and complete your profile (identity, contact, company, and profile data).</li>
+        <li>When you post a job or apply to one (deal and job data).</li>
+        <li>When you communicate in a deal chat room (chat and communication data).</li>
+        <li>When you submit KYC documents for verification.</li>
+        <li>When you enable Flex Earnings on your profile.</li>
+        <li>When you raise or respond to a support dispute.</li>
+        <li>When you rate or review another user after a completed job.</li>
+      </ul>
+      <div class="sub-heading">3.2 Automatically</div>
+      <ul class="clause-list">
+        <li>Through cookies and similar tracking technologies when you browse the platform.</li>
+        <li>Through server logs that capture IP addresses, device information, and session activity.</li>
+        <li>Through platform analytics that track feature usage, navigation patterns, and engagement with specific sections of the app.</li>
+      </ul>
+      <div class="sub-heading">3.3 From Third-Party Social Platforms</div>
+      <p>When you connect a social media account (Instagram, YouTube, TikTok, etc.) via our Social API integration, we receive analytics data from those platforms on your behalf. You authorize this data sharing when you grant permissions during the API connection flow. You may revoke this at any time by disconnecting the API from your account settings.</p>
+      <div class="sub-heading">3.4 From Payment Processors</div>
+      <p>When transactions occur, our payment processor partners may share transaction status, failure codes, and payout confirmation data with us. We do not store your full card number, CVV, or bank credentials.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <div class="section-title">Why We Collect and Use Your Data (Purpose and Legal Basis)</div>
+    <div class="section-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Purpose</th>
+            <th>Data Used</th>
+            <th>Legal Basis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account creation and authentication</td>
+            <td>Identity, contact, authentication data</td>
+            <td>Contractual necessity</td>
+          </tr>
+          <tr>
+            <td>Profile display to other users</td>
+            <td>Profile data, social stats, ratings</td>
+            <td>Contractual necessity / Consent</td>
+          </tr>
+          <tr>
+            <td>Job posting, application, and matching</td>
+            <td>Profile data, job data, AI match signals</td>
+            <td>Contractual necessity</td>
+          </tr>
+          <tr>
+            <td>Deal chat and communication</td>
+            <td>Chat and communication data</td>
+            <td>Contractual necessity</td>
+          </tr>
+          <tr>
+            <td>Proof storage for dispute resolution</td>
+            <td>Chat data, deliverable files, agreement confirmations</td>
+            <td>Legitimate interest / Legal obligation</td>
+          </tr>
+          <tr>
+            <td>Payment processing and escrow management</td>
+            <td>Financial data, deal data</td>
+            <td>Contractual necessity</td>
+          </tr>
+          <tr>
+            <td>Verification and KYC review</td>
+            <td>KYC / verification data</td>
+            <td>Legal obligation / Consent</td>
+          </tr>
+          <tr>
+            <td>Analytics dashboard and report generation</td>
+            <td>Social API data, job history data</td>
+            <td>Consent</td>
+          </tr>
+          <tr>
+            <td>Dispute investigation</td>
+            <td>Chat data, dispute data, financial data</td>
+            <td>Legitimate interest / Legal obligation</td>
+          </tr>
+          <tr>
+            <td>Rating and review system</td>
+            <td>Rating and review data</td>
+            <td>Contractual necessity</td>
+          </tr>
+          <tr>
+            <td>Points and tier management</td>
+            <td>Points and tier data, activity logs</td>
+            <td>Contractual necessity</td>
+          </tr>
+          <tr>
+            <td>Flex Earnings public display</td>
+            <td>Earnings data (aggregated)</td>
+            <td>Explicit user consent</td>
+          </tr>
+          <tr>
+            <td>Platform security and fraud prevention</td>
+            <td>Technical and usage data, authentication data</td>
+            <td>Legitimate interest</td>
+          </tr>
+          <tr>
+            <td>Platform improvement and feature development</td>
+            <td>Usage data (anonymized and aggregated)</td>
+            <td>Legitimate interest</td>
+          </tr>
+          <tr>
+            <td>Legal compliance and regulatory reporting</td>
+            <td>Identity, financial, KYC data</td>
+            <td>Legal obligation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <div class="section-title">Deal Chat Data and Proof Storage</div>
+    <div class="section-body">
+      <p>CreatorDock treats deal chat data with special care due to its dual nature: it is both an operational communication tool and a legal record of agreements made between parties.</p>
+      <div class="callout">All messages, files, confirmations, and shared assets within every deal chat room are stored by CreatorDock as a sealed, tamper-resistant legal record. By using the deal chat, you expressly consent to this storage and its use for dispute resolution.</div>
+      <div class="sub-heading">5.1 What Is Stored</div>
+      <ul class="clause-list">
+        <li>Every text message sent between both parties in the deal chat.</li>
+        <li>All files, images, documents, brand assets, and media files shared in the chat.</li>
+        <li>Timestamps of all messages and file transfers.</li>
+        <li>Read receipts and delivery confirmations where technically available.</li>
+        <li>Any stated agreements, changes to deliverables, payment confirmations, or approval/rejection of content.</li>
+      </ul>
+      <div class="sub-heading">5.2 Who Can Access Chat Data</div>
+      <p>Deal chat data is private between the two parties and CreatorDock. It is not visible to any other user on the platform. CreatorDock staff access chat data only in the following situations:</p>
+      <ul class="clause-list">
+        <li>A formal support dispute is raised by either party, requiring investigation.</li>
+        <li>A valid court order, regulatory requirement, or legal process demands access.</li>
+        <li>A platform security or fraud investigation requires review.</li>
+      </ul>
+      <div class="sub-heading">5.3 Chat Data and Legal Proceedings</div>
+      <p>In cases where a dispute escalates beyond the platform (to courts or arbitration), CreatorDock may produce archived deal chat records as evidence, subject to applicable legal requirements and data protection regulations. Users are advised to communicate in the deal chat as if their messages may be reviewed by a legal authority.</p>
+      <div class="sub-heading">5.4 Retention</div>
+      <p>Deal chat data is retained for a minimum of 3 years from the date the job was completed, cancelled, or closed. After this period, data is archived for an additional 2 years before permanent deletion, unless an active legal proceeding requires longer retention.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <div class="section-num">Section 06</div>
+    <div class="section-title">Verification and KYC Data</div>
+    <div class="section-body">
+      <p>When a user requests a Verified Badge, they submit sensitive personal and financial documents (collectively referred to as "KYC Data"). This data is handled with the highest level of security and access control.</p>
+      <div class="sub-heading">6.1 Data Collected</div>
+      <ul class="clause-list">
+        <li>Government-issued identity documents (passport, national ID, driver's license).</li>
+        <li>Bank account details (account number and IFSC / routing number) for payout verification.</li>
+        <li>Business registration certificates (for brand verification).</li>
+        <li>Selfie or video verification (if required during review).</li>
+      </ul>
+      <div class="sub-heading">6.2 How KYC Data Is Used</div>
+      <ul class="clause-list">
+        <li>To verify the identity of the user requesting the badge.</li>
+        <li>To prevent impersonation, fraud, and fake accounts.</li>
+        <li>To comply with applicable anti-money laundering (AML) and know-your-customer (KYC) regulations.</li>
+      </ul>
+      <div class="sub-heading">6.3 Who Sees KYC Data</div>
+      <p>KYC data is only accessible to the designated CreatorDock verification team. It is never shared with other users, brands, influencers, or third parties except as required by law.</p>
+      <div class="sub-heading">6.4 Storage and Security</div>
+      <p>KYC documents are stored in an encrypted, access-restricted document vault separate from the main platform database. Access logs for this vault are maintained for audit purposes.</p>
+      <div class="sub-heading">6.5 Retention</div>
+      <p>KYC data is retained for the duration of the account's existence plus 5 years after account closure, to meet legal and regulatory requirements.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <div class="section-title">Analytics and Social API Data</div>
+    <div class="section-body">
+      <p>When you connect your social media accounts to CreatorDock, you authorize us to pull analytics data from those platforms via their official APIs (Instagram Graph API, YouTube Data API, etc.).</p>
+      <div class="sub-heading">7.1 What Is Pulled</div>
+      <ul class="clause-list">
+        <li>Follower count and follower growth over time.</li>
+        <li>Post-level engagement metrics (likes, comments, shares, saves, reach, impressions).</li>
+        <li>Audience demographics (age ranges, gender split, geographic distribution).</li>
+        <li>Best posting time suggestions based on your audience's activity patterns.</li>
+      </ul>
+      <div class="sub-heading">7.2 How This Data Is Used</div>
+      <ul class="clause-list">
+        <li>To populate your analytics dashboard and profile stats widget.</li>
+        <li>To generate Professional PDF Reports upon your request.</li>
+        <li>To power AI-driven match recommendations between brands and influencers.</li>
+        <li>To calculate Trust Scores (engagement rate, consistency index).</li>
+      </ul>
+      <div class="sub-heading">7.3 Sharing Analytics Data</div>
+      <p>Your analytics data is visible to brands who view your public profile (as configured by you). When you export and share an analytics report, you are responsible for who receives that report and how they use it.</p>
+      <div class="sub-heading">7.4 Revoking API Access</div>
+      <p>You may disconnect any social API connection at any time from your account settings. Upon disconnection, we stop pulling new data. Historical data already collected may be retained as part of your analytics record for the duration described in Section 12.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 8 -->
+  <div class="section">
+    <div class="section-num">Section 08</div>
+    <div class="section-title">Payment and Financial Data</div>
+    <div class="section-body">
+      <p>All payments on CreatorDock are processed through our platform's payment infrastructure. We use third-party payment gateway partners compliant with PCI-DSS standards.</p>
+      <div class="sub-heading">8.1 What We Store</div>
+      <ul class="clause-list">
+        <li>Transaction amounts, dates, and status (pending, released, refunded).</li>
+        <li>Escrow records for each job.</li>
+        <li>Platform fee deduction records.</li>
+        <li>Payout history and invoice records.</li>
+        <li>Bank account identifiers (masked) for influencer payout setup.</li>
+      </ul>
+      <div class="sub-heading">8.2 What We Do Not Store</div>
+      <ul class="clause-list">
+        <li>Full credit/debit card numbers.</li>
+        <li>CVV / security codes.</li>
+        <li>Online banking passwords or UPI PINs.</li>
+      </ul>
+      <p>Sensitive payment credentials are handled exclusively by our PCI-DSS compliant payment gateway partners and are never transmitted to or stored on CreatorDock servers.</p>
+      <div class="sub-heading">8.3 Retention of Financial Records</div>
+      <p>Financial transaction records are retained for a minimum of 7 years to comply with applicable accounting, tax, and regulatory requirements.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 9 -->
+  <div class="section">
+    <div class="section-num">Section 09</div>
+    <div class="section-title">Ratings, Reviews, and Points Data</div>
+    <div class="section-body">
+      <p>Ratings and reviews submitted after a completed job are permanently associated with the rated user's profile. This data is public and visible to all platform users who view that profile.</p>
+      <div class="sub-heading">9.1 What Is Public</div>
+      <ul class="clause-list">
+        <li>Star rating score (aggregate and per-job).</li>
+        <li>Written review text (publicly visible on profile).</li>
+        <li>The reviewer's display name and tier badge.</li>
+      </ul>
+      <div class="sub-heading">9.2 What Is Private</div>
+      <ul class="clause-list">
+        <li>Your individual ratings given to others (not disclosed to the rated party unless required in a dispute).</li>
+        <li>Points history breakdown (specific events that earned or deducted points).</li>
+      </ul>
+      <div class="sub-heading">9.3 Retention</div>
+      <p>Ratings and reviews are retained for the lifetime of the rated user's account. If an account is deleted, reviews authored by that user are anonymized ("Deleted User") but remain on the reviewed party's profile.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 10 -->
+  <div class="section">
+    <div class="section-num">Section 10</div>
+    <div class="section-title">Flex Earnings and Public Profile Data</div>
+    <div class="section-body">
+      <p>The Flex Earnings feature is entirely opt-in. When enabled, CreatorDock displays an aggregated total earnings figure on your public profile.</p>
+      <div class="callout light">By enabling Flex Earnings, you explicitly consent to CreatorDock making your aggregated platform earnings visible to any visitor to your public profile, including brands, other creators, and unauthenticated internet users.</div>
+      <div class="sub-heading">10.1 What Is Shown</div>
+      <p>Only an aggregated total lifetime earnings figure (e.g., "Earned over INR 2,00,000 on CreatorDock") is displayed. Individual deal amounts, brand names, or campaign details are never disclosed as part of Flex Earnings.</p>
+      <div class="sub-heading">10.2 Disabling Flex Earnings</div>
+      <p>You may turn off Flex Earnings at any time from your profile settings. The public display will be removed immediately. However, data that was previously visible may have been viewed, cached, or captured by third parties before you disabled it. CreatorDock is not responsible for data already seen or copied by others during the period it was publicly displayed.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 11 -->
+  <div class="section">
+    <div class="section-num">Section 11</div>
+    <div class="section-title">How We Share Your Data</div>
+    <div class="section-body">
+      <p>CreatorDock does not sell your personal data to third parties. We share your data only in the following circumstances:</p>
+      <div class="sub-heading">11.1 With Other Platform Users (As Necessary for the Service)</div>
+      <ul class="clause-list">
+        <li>Your public profile data is visible to all authenticated users on the platform.</li>
+        <li>When a deal is active, the counterparty can see your display name, tier badge, and verified status.</li>
+        <li>Ratings and reviews you receive are visible on your public profile.</li>
+      </ul>
+      <div class="sub-heading">11.2 With Service Providers and Technology Partners</div>
+      <ul class="clause-list">
+        <li>Payment gateway providers (for processing transactions).</li>
+        <li>Cloud infrastructure providers (for hosting and data storage).</li>
+        <li>Email and notification service providers (for transactional emails).</li>
+        <li>Analytics tool providers (for platform usage analysis, in anonymized form).</li>
+        <li>KYC and identity verification service partners (if used to assist our review process).</li>
+      </ul>
+      <p>All such providers are bound by data processing agreements and are prohibited from using your data for any purpose other than providing the contracted service.</p>
+      <div class="sub-heading">11.3 For Legal and Regulatory Compliance</div>
+      <p>We may disclose your data to law enforcement agencies, courts, regulators, or other authorities when required by applicable law, court order, or regulatory investigation.</p>
+      <div class="sub-heading">11.4 In Dispute Proceedings</div>
+      <p>When a support dispute is raised, chat data and relevant deal information may be reviewed by the CreatorDock dispute team and, where escalated, shared with legal or arbitration bodies as described in Section 5.3.</p>
+      <div class="sub-heading">11.5 Business Transfers</div>
+      <p>In the event of a merger, acquisition, or sale of all or part of CreatorDock's business, your data may be transferred to the acquiring entity. You will be notified of such a transfer and given the option to delete your account before the transfer is finalized.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 12 -->
+  <div class="section">
+    <div class="section-num">Section 12</div>
+    <div class="section-title">Data Retention Policy</div>
+    <div class="section-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Retention Period</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account and profile data</td>
+            <td>Duration of account + 1 year post-deletion</td>
+            <td>Service continuity and legal claims</td>
+          </tr>
+          <tr>
+            <td>Deal chat and communication data</td>
+            <td>3 years post-job completion, then archived 2 more years</td>
+            <td>Dispute proof and legal record</td>
+          </tr>
+          <tr>
+            <td>Financial and payment records</td>
+            <td>7 years from transaction date</td>
+            <td>Tax, accounting, and regulatory compliance</td>
+          </tr>
+          <tr>
+            <td>KYC and verification documents</td>
+            <td>Duration of account + 5 years post-closure</td>
+            <td>AML and KYC regulatory requirements</td>
+          </tr>
+          <tr>
+            <td>Analytics and social API data</td>
+            <td>Duration of account</td>
+            <td>Profile and dashboard functionality</td>
+          </tr>
+          <tr>
+            <td>Ratings and reviews</td>
+            <td>Lifetime of rated user's account</td>
+            <td>Trust and reputation integrity</td>
+          </tr>
+          <tr>
+            <td>Dispute records</td>
+            <td>5 years from dispute resolution</td>
+            <td>Legal compliance and pattern detection</td>
+          </tr>
+          <tr>
+            <td>Cookie and usage data</td>
+            <td>Up to 13 months</td>
+            <td>Analytics and session management</td>
+          </tr>
+          <tr>
+            <td>Points and tier history</td>
+            <td>Duration of account</td>
+            <td>Reward system integrity</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;">Data may be anonymized and retained longer for aggregate platform analytics purposes. Anonymized data cannot be linked back to any individual user.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 13 -->
+  <div class="section">
+    <div class="section-num">Section 13</div>
+    <div class="section-title">Cookies and Tracking Technologies</div>
+    <div class="section-body">
+      <p>CreatorDock uses cookies and similar technologies to operate the platform, remember your preferences, and analyze usage patterns.</p>
+      <div class="sub-heading">13.1 Types of Cookies We Use</div>
+      <ul class="clause-list">
+        <li><strong>Strictly Necessary Cookies:</strong> Required for authentication, security, and core platform functionality. Cannot be disabled without breaking the platform.</li>
+        <li><strong>Preference Cookies:</strong> Remember your settings (language, dashboard layout, notification preferences).</li>
+        <li><strong>Analytics Cookies:</strong> Help us understand how users interact with the platform (pages visited, features used, session duration). Data collected is anonymized and aggregated.</li>
+        <li><strong>Security Cookies:</strong> Detect and prevent fraudulent activity and unauthorized account access.</li>
+      </ul>
+      <div class="sub-heading">13.2 Cookie Management</div>
+      <p>You may manage your cookie preferences through our Cookie Settings panel, accessible via the platform footer. Disabling non-essential cookies will not affect core platform functionality but may limit some features.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 14 -->
+  <div class="section">
+    <div class="section-num">Section 14</div>
+    <div class="section-title">International Data Transfers</div>
+    <div class="section-body">
+      <p>CreatorDock may store and process your data on servers located outside your home country. Where we transfer personal data internationally, we ensure appropriate safeguards are in place, including:</p>
+      <ul class="clause-list">
+        <li>Standard Contractual Clauses (SCCs) with data processors in other jurisdictions.</li>
+        <li>Adequacy decisions recognized by the relevant data protection authority.</li>
+        <li>Binding Corporate Rules (BCRs) where applicable.</li>
+      </ul>
+      <p>By using CreatorDock, you consent to the transfer of your data to countries where our infrastructure or partners are located, provided such transfers comply with applicable data protection laws.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 15 -->
+  <div class="section">
+    <div class="section-num">Section 15</div>
+    <div class="section-title">Your Rights as a Data Subject</div>
+    <div class="section-body">
+      <p>Depending on your jurisdiction, you may have the following rights in relation to your personal data held by CreatorDock:</p>
+      <ul class="clause-list">
+        <li><strong>Right of Access:</strong> Request a copy of the personal data we hold about you.</li>
+        <li><strong>Right to Rectification:</strong> Request correction of inaccurate or incomplete data.</li>
+        <li><strong>Right to Erasure ("Right to Be Forgotten"):</strong> Request deletion of your personal data, subject to legal retention obligations.</li>
+        <li><strong>Right to Restriction of Processing:</strong> Request that we limit how we use your data in certain circumstances.</li>
+        <li><strong>Right to Data Portability:</strong> Receive your data in a structured, machine-readable format and transfer it to another service.</li>
+        <li><strong>Right to Object:</strong> Object to processing based on legitimate interests or for direct marketing purposes.</li>
+        <li><strong>Right to Withdraw Consent:</strong> Where processing is based on your consent, you may withdraw it at any time without affecting the lawfulness of prior processing.</li>
+      </ul>
+      <div class="callout light">Note: Some rights may be limited where we have legal obligations to retain your data (e.g., financial records, KYC documents, or dispute-related chat data). We will notify you of any such limitations when processing your request.</div>
+      <p>To exercise any of these rights, please contact us at: privacy@creatordock.com [placeholder]. We will respond within 30 days of receiving your request.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 16 -->
+  <div class="section">
+    <div class="section-num">Section 16</div>
+    <div class="section-title">Data Security</div>
+    <div class="section-body">
+      <p>CreatorDock implements industry-standard technical and organizational security measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction. These measures include:</p>
+      <ul class="clause-list">
+        <li>Encryption of data in transit using TLS (Transport Layer Security).</li>
+        <li>Encryption of sensitive data at rest (KYC documents, financial records, authentication tokens).</li>
+        <li>Access controls and role-based permissions limiting internal data access on a need-to-know basis.</li>
+        <li>Regular security audits and penetration testing.</li>
+        <li>Separate, access-restricted storage vault for KYC and verification documents.</li>
+        <li>Tamper-resistant archival of deal chat data.</li>
+        <li>Multi-factor authentication options for user accounts.</li>
+      </ul>
+      <p>Despite these measures, no system is 100% secure. In the event of a data breach that poses a risk to your rights and freedoms, we will notify you and relevant authorities in accordance with applicable data protection laws, within 72 hours of becoming aware of the breach.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 17 -->
+  <div class="section">
+    <div class="section-num">Section 17</div>
+    <div class="section-title">Children's Privacy</div>
+    <div class="section-body">
+      <p>CreatorDock is not intended for use by individuals under the age of 18 (or the applicable age of majority in your jurisdiction). We do not knowingly collect personal data from minors. If we become aware that a user is under the required age, we will immediately suspend their account and delete all associated data. If you believe a minor has created an account on our platform, please contact us at: privacy@creatordock.com [placeholder].</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 18 -->
+  <div class="section">
+    <div class="section-num">Section 18</div>
+    <div class="section-title">Third-Party Links and Services</div>
+    <div class="section-body">
+      <p>The CreatorDock platform may contain links to third-party websites, social media platforms, and external services (such as payment gateways or social API portals). These third parties have their own privacy policies, and CreatorDock is not responsible for their data practices. We encourage you to review the privacy policies of any third-party services you access through our platform.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 19 -->
+  <div class="section">
+    <div class="section-num">Section 19</div>
+    <div class="section-title">Changes to This Privacy Policy</div>
+    <div class="section-body">
+      <p>CreatorDock reserves the right to update this Privacy Policy at any time. When we make material changes, we will notify you via in-app notification, email to your registered address, and/or a prominent notice on the website. The updated Policy will include a revised effective date at the top of the document.</p>
+      <p>Your continued use of the platform after the effective date of an updated Privacy Policy constitutes your acceptance of the changes. If you do not agree with the updated Policy, you must stop using the platform and request account deletion.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 20 -->
+  <div class="section">
+    <div class="section-num">Section 20</div>
+    <div class="section-title">Contact and Data Controller Information</div>
+    <div class="section-body">
+      <p>CreatorDock is the data controller for personal data collected through the platform. For any privacy-related inquiries, requests, or complaints, please contact:</p>
+      <ul class="clause-list">
+        <li>Privacy Team Email: privacy@creatordock.com [placeholder]</li>
+        <li>Data Protection Officer: dpo@creatordock.com [placeholder]</li>
+        <li>Support Portal: support.creatordock.com [placeholder]</li>
+        <li>Registered Business Address: [Insert Company Address]</li>
+      </ul>
+      <p>If you are located in a jurisdiction with a dedicated data protection supervisory authority (such as the EU, UK, or India's Data Protection Board), you have the right to lodge a complaint with that authority if you believe we have not handled your data appropriately. We would, however, appreciate the opportunity to address your concerns directly before you escalate to a regulatory body.</p>
+      <div class="callout">This Privacy Policy is to be read in conjunction with the CreatorDock Terms and Conditions. In the event of any conflict between this Policy and the Terms, the Terms shall prevail except where this Policy provides stronger protections for your personal data.</div>
+    </div>
+  </div>
+
+
+  <div class="doc-footer">
+    <strong>CreatorDock</strong> &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; Confidential -- For Internal and User Reference
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorDock -- System Architecture Flowchart v2</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-100: #f4f4f4;
+    --gray-200: #e0e0e0;
+    --gray-400: #999;
+    --gray-600: #555;
+    --gray-800: #222;
+    --border: 1.5px solid #0a0a0a;
+    --border-thin: 1px solid #ccc;
+    --radius: 0px;
+    --font-main: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    background: #f8f8f6;
+    color: var(--black);
+    font-family: var(--font-main);
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 48px 32px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid var(--black);
+  }
+  .header-brand {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 12px;
+    color: var(--gray-600);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+  }
+  .header-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .header-badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--black);
+    padding: 3px 10px;
+    background: var(--white);
+  }
+  .header-badge.inverted {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+    padding-left: 10px;
+    border-left: 3px solid var(--black);
+  }
+
+  /* FLOW WRAPPER */
+  .flow-section { margin-bottom: 60px; }
+
+  /* NODE BASE */
+  .node {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-main);
+    font-weight: 500;
+    font-size: 12.5px;
+    padding: 10px 18px;
+    border: var(--border);
+    background: var(--white);
+    min-height: 40px;
+    line-height: 1.4;
+    position: relative;
+  }
+
+  /* NODE VARIANTS */
+  .node-start {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 10px 28px;
+    min-height: 38px;
+    border: var(--border);
+  }
+  .node-end {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: 10px 28px;
+    min-height: 38px;
+    border: var(--border);
+  }
+  .node-process {
+    background: var(--white);
+    border: var(--border);
+  }
+  .node-decision {
+    background: var(--gray-100);
+    border: var(--border);
+    font-style: italic;
+    font-size: 12px;
+  }
+  .node-section {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border: var(--border);
+  }
+  .node-module {
+    background: var(--gray-100);
+    border: 2px solid var(--black);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .node-sub {
+    background: var(--white);
+    border: var(--border-thin);
+    border-left: 3px solid var(--black);
+    font-size: 12px;
+    color: var(--gray-800);
+    padding: 8px 16px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .node-note {
+    background: var(--white);
+    border: 1px dashed #888;
+    font-size: 11px;
+    color: var(--gray-600);
+    font-family: var(--font-mono);
+    padding: 8px 14px;
+    font-style: italic;
+  }
+  .node-highlight {
+    background: var(--black);
+    color: var(--white);
+    font-weight: 600;
+    border: var(--border);
+  }
+  .node-accent {
+    background: #1a1a1a;
+    color: var(--white);
+    border: var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    border-left: 4px solid #fff;
+  }
+  .node-free {
+    background: var(--white);
+    border: 1.5px dashed #aaa;
+    font-size: 12px;
+    color: var(--gray-600);
+  }
+  .node-paid {
+    background: #0a0a0a;
+    color: #fff;
+    border: 2px solid #0a0a0a;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ARROW */
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    flex-direction: column;
+  }
+  .arrow-line {
+    width: 1.5px;
+    height: 18px;
+    background: var(--black);
+  }
+  .arrow-head {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid var(--black);
+  }
+  .arrow-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-600);
+    letter-spacing: 0.05em;
+    text-align: center;
+    margin: -4px 0;
+  }
+
+  /* LAYOUTS */
+  .col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .col-center > * { width: 320px; }
+  .col-center > .arrow { width: auto; }
+
+  .col-wide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .col-wide > * { width: 420px; }
+  .col-wide > .arrow { width: auto; }
+
+  /* SPLIT LAYOUT */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: var(--border);
+    background: var(--black);
+  }
+  .split-col {
+    background: #f8f8f6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+    gap: 0;
+  }
+  .split-col:first-child { border-right: 1.5px solid var(--black); }
+  .split-col > * { width: 100%; }
+  .split-col > .arrow { width: auto; }
+  .split-col-header {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 10px;
+    background: var(--black);
+    color: var(--white);
+    margin-bottom: 16px;
+    width: 100%;
+  }
+
+  /* THREE COLS */
+  .three-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin: 0 auto;
+  }
+  .three-cols-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .three-cols-inner > * { width: 100%; }
+  .three-cols-inner > .arrow { width: auto; }
+
+  /* FOUR COLS */
+  .four-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 20px;
+    margin: 0 auto;
+  }
+  .four-cols-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .four-cols-inner > * { width: 100%; }
+  .four-cols-inner > .arrow { width: auto; }
+
+  /* LIST BOX */
+  .list-box {
+    border: var(--border);
+    background: var(--white);
+    padding: 14px 16px;
+    width: 100%;
+  }
+  .list-box-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-600);
+  }
+  .list-item {
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-800);
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--black);
+    flex-shrink: 0;
+  }
+
+  /* LOOP BOX */
+  .loop-box {
+    border: 2px solid var(--black);
+    padding: 20px;
+    background: var(--white);
+    margin: 0 auto;
+    max-width: 560px;
+  }
+  .loop-box-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--black);
+  }
+  .loop-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-200);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .loop-step:last-child { border-bottom: none; }
+  .loop-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--black);
+    color: var(--white);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .loop-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0;
+    color: var(--gray-400);
+    font-size: 16px;
+    letter-spacing: 2px;
+    font-family: var(--font-mono);
+  }
+
+  /* DB TABLE */
+  .db-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: var(--border);
+    background: var(--black);
+    margin: 0 auto;
+    max-width: 780px;
+  }
+  .db-cell {
+    background: #f8f8f6;
+    padding: 12px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    border-right: 1px solid var(--black);
+    border-bottom: 1px solid var(--black);
+  }
+  .db-cell:nth-child(4n) { border-right: none; }
+  .db-cell:nth-last-child(-n+4) { border-bottom: none; }
+
+  /* PHASE SECTION */
+  .phase-section {
+    border: var(--border);
+    background: var(--white);
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 700px;
+  }
+  .phase-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .phase-tag {
+    background: var(--white);
+    color: var(--black);
+    font-size: 9px;
+    padding: 2px 8px;
+    letter-spacing: 0.1em;
+  }
+  .phase-body {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .phase-item {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-800);
+  }
+  .phase-item::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--black);
+    flex-shrink: 0;
+  }
+
+  /* RATING TIER CARDS */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: var(--border);
+    background: var(--black);
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .tier-card {
+    background: #f8f8f6;
+    padding: 18px 12px;
+    text-align: center;
+    border-right: 1.5px solid var(--black);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tier-card:last-child { border-right: none; }
+  .tier-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .tier-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .tier-req {
+    font-size: 10px;
+    color: var(--gray-600);
+    font-family: var(--font-mono);
+    line-height: 1.4;
+  }
+  .tier-pts {
+    font-size: 10px;
+    color: var(--black);
+    font-weight: 600;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 6px;
+    margin-top: 4px;
+  }
+
+  /* POINTS BOX */
+  .points-box {
+    border: 2px solid var(--black);
+    background: var(--white);
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+  }
+  .points-box-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .points-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--black);
+  }
+  .points-item {
+    background: #f8f8f6;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--black);
+    border-right: 1px solid var(--black);
+  }
+  .points-item:nth-child(2n) { border-right: none; }
+  .points-item:nth-last-child(-n+2) { border-bottom: none; }
+  .points-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--black);
+    color: var(--white);
+    padding: 2px 7px;
+    flex-shrink: 0;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  /* FREEMIUM BOX */
+  .freemium-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: var(--border);
+    background: var(--black);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .freemium-col {
+    padding: 20px;
+    background: #f8f8f6;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .freemium-col:first-child { border-right: 1.5px solid var(--black); }
+  .freemium-col-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .freemium-item {
+    font-size: 11px;
+    color: var(--gray-800);
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+  }
+  .freemium-item::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--black);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* CHAT PROOF BOX */
+  .chat-box {
+    border: 2px solid var(--black);
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .chat-box-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 16px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .chat-msg {
+    padding: 10px 16px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .chat-role {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    padding: 2px 6px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .chat-note {
+    background: #f8f8f6;
+    border-top: 1.5px solid var(--black);
+    padding: 9px 16px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--gray-600);
+    font-style: italic;
+  }
+
+  /* FULL WIDTH CONTAINER */
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--gray-200);
+    margin: 48px 0;
+  }
+
+  /* SPACING HELPERS */
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mb-16 { margin-bottom: 16px; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 2px solid var(--black);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-600);
+    letter-spacing: 0.1em;
+  }
+  .footer strong { color: var(--black); font-weight: 700; }
+
+  @media print {
+    body { padding: 24px; background: white; }
+    .flow-section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-brand">System Architecture Document -- v2</div>
+    <h1>CreatorDock</h1>
+    <p>End-to-End System Flowchart -- Influencer Operating Platform</p>
+    <div class="header-badges">
+      <span class="header-badge">Job-Oriented Model</span>
+      <span class="header-badge">Freemium to Premium</span>
+      <span class="header-badge">Insights Driven</span>
+      <span class="header-badge inverted">Platform-Mediated Payments</span>
+      <span class="header-badge">Verified Badge System</span>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       SECTION 01 -- GLOBAL APP FLOW
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">01 -- Global Application Flow</div>
+
+    <div class="col-center">
+      <div class="node node-start">START</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+      <div class="node node-process">User Opens CreatorDock App / Website</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+      <div class="node node-section">Authentication Layer</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+      <div class="node node-process">Login / Signup via Email or Google OAuth</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+      <div class="node node-decision">Role Selection</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    </div>
+
+    <!-- Split: Influencer vs Brand -->
+    <div class="split mt-8" style="max-width:740px; margin: 0 auto;">
+      <div class="split-col">
+        <div class="split-col-header">Influencer Flow</div>
+        <div class="node node-process" style="width:100%;">Onboarding Setup</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Add Profile Information</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Connect Social APIs</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Set Services and Pricing</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Submit for Verification Badge (Optional)</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-highlight" style="width:100%;">Influencer Dashboard (Main Screen)</div>
+      </div>
+      <div class="split-col">
+        <div class="split-col-header">Brand Flow</div>
+        <div class="node node-process" style="width:100%;">Brand Onboarding</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Company Profile Setup</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Campaign Configuration</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Target Niche and Region Settings</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Submit for Brand Verification (Optional)</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-highlight" style="width:100%;">Brand Dashboard (Main Screen)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 02 -- VERIFICATION AND RATING SYSTEM
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">02 -- Verification Badge and Creator Rating Tiers</div>
+
+    <!-- Verification Flow -->
+    <div class="col-wide" style="margin-bottom:28px;">
+      <div class="node node-section">VERIFICATION FLOW</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">User Requests Verified Badge from Settings</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Submit KYC Documents (ID Proof, Social Links, Bank Details)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">CreatorDock Internal Review Process (3-5 Business Days)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-decision">Verification Approved?</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; max-width:420px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#0a0a0a; color:#fff; padding:12px 10px; text-align:center; font-size:12px; font-weight:600; border-right:1.5px solid #fff; font-family:'IBM Plex Mono',monospace;">APPROVED -- Blue Badge Added</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:12px; font-weight:500;">REJECTED -- Resubmit with Corrections</div>
+    </div>
+
+    <div class="col-center mt-16">
+      <div class="node node-note">Verified badge = Trust signal. Visible on profile, job cards, and leaderboards.</div>
+    </div>
+
+    <!-- Rating Tiers -->
+    <div style="margin-top:28px;">
+      <div style="text-align:center; font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--gray-600); margin-bottom:14px;">Creator Rating Tiers</div>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-icon">&#9733;</div>
+          <div class="tier-name">Beginner</div>
+          <div class="tier-req">0 - 2 deals completed<br>0 - 9,999 followers</div>
+          <div class="tier-pts">0 - 499 pts</div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-icon">&#9733;&#9733;</div>
+          <div class="tier-name">Rising</div>
+          <div class="tier-req">3 - 9 deals completed<br>10K - 49.9K followers</div>
+          <div class="tier-pts">500 - 1,499 pts</div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-icon">&#9733;&#9733;&#9733;</div>
+          <div class="tier-name">Pro</div>
+          <div class="tier-req">10 - 29 deals completed<br>50K - 499K followers</div>
+          <div class="tier-pts">1,500 - 4,999 pts</div>
+        </div>
+        <div class="tier-card" style="background:#0a0a0a;">
+          <div class="tier-icon" style="color:#fff;">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="tier-name" style="color:#fff;">Elite</div>
+          <div class="tier-req" style="color:#aaa;">30+ deals completed<br>500K+ followers</div>
+          <div class="tier-pts" style="color:#fff; border-top-color:#444;">5,000+ pts</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Points System -->
+    <div style="margin-top:28px;">
+      <div style="text-align:center; font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--gray-600); margin-bottom:14px;">Points Earning System</div>
+      <div class="points-box">
+        <div class="points-box-header">How Creators and Brands Earn Points</div>
+        <div class="points-grid">
+          <div class="points-item"><span class="points-val">+100 pts</span>Complete a Job / Deal</div>
+          <div class="points-item"><span class="points-val">+50 pts</span>5-Star Rating Received</div>
+          <div class="points-item"><span class="points-val">+30 pts</span>Profile Verified (Badge Approved)</div>
+          <div class="points-item"><span class="points-val">+25 pts</span>Connect a Social API</div>
+          <div class="points-item"><span class="points-val">+20 pts</span>Complete Onboarding 100%</div>
+          <div class="points-item"><span class="points-val">+15 pts</span>Export Analytics Report</div>
+          <div class="points-item"><span class="points-val">+10 pts</span>Refer a Creator or Brand</div>
+          <div class="points-item"><span class="points-val">-25 pts</span>Support Dispute Filed Against You</div>
+        </div>
+      </div>
+      <div class="col-center mt-8">
+        <div class="node node-note">Points unlock tier upgrades, platform perks, and premium feature trials.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 03 -- INFLUENCER DASHBOARD (MAIN SCREEN)
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">03 -- Influencer Dashboard Modules (Main Screen)</div>
+
+    <div style="max-width:900px; margin:0 auto; border:1.5px solid var(--black); background:var(--black); display:flex; flex-direction:column; gap:1px; margin-bottom:24px;">
+      <div style="background:#0a0a0a; color:#fff; padding:12px 20px; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;">INFLUENCER MAIN DASHBOARD</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:var(--black);">
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Earnings Summary Card</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Active Jobs / Deals</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Points Balance and Tier Status</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Total earned, pending, withdrawn</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">In progress, pending review, completed</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Progress bar to next tier</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Analytics Snapshot</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Brand Tab (Discover Brands)</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Collab Leaderboard</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Followers, eng. rate, top platform</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Browse brands, see open job listings</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Top creators in your tag/niche segment</div>
+      </div>
+    </div>
+
+    <!-- Four modules -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:20px; max-width:900px; margin:0 auto;">
+
+      <!-- Profile Builder -->
+      <div class="three-cols-inner">
+        <div class="node node-module" style="text-align:center;">Profile Builder</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Banner Carousel Upload</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Widget Layout Builder</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Links, Videos, Stats</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Work With Me Section</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Flex Earnings Toggle (On/Off)</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Publish Public Profile</div>
+      </div>
+
+      <!-- Analytics Hub -->
+      <div class="three-cols-inner">
+        <div class="node node-module" style="text-align:center;">Analytics Hub</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Connect Social APIs</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Followers Growth Chart</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Engagement Rate Trends</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Audience Demographics</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Platform-wise Performance</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-accent">Export as Professional Report (PDF)</div>
+      </div>
+
+      <!-- Earnings Dashboard -->
+      <div class="three-cols-inner">
+        <div class="node node-module" style="text-align:center;">Earnings Dashboard</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Total Revenue Overview</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Monthly Income Graph</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Pending Payments</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Payout History</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Invoice Management</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-accent">Flex Earnings Publicly (Optional)</div>
+      </div>
+
+      <!-- Brand Tab -->
+      <div class="three-cols-inner">
+        <div class="node node-module" style="text-align:center;">Brand Tab</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Browse Open Job Listings</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Filter by Niche, Budget, Type</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">View Brand Profile</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">Apply to Job / Show Interest</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub">See Top Creators in Your Segment</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-accent">Collab Request to Top Creator</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 04 -- BRAND DASHBOARD
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">04 -- Brand Dashboard Modules (Main Screen)</div>
+
+    <div style="max-width:900px; margin:0 auto; border:1.5px solid var(--black); background:var(--black); display:flex; flex-direction:column; gap:1px; margin-bottom:24px;">
+      <div style="background:#0a0a0a; color:#fff; padding:12px 20px; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;">BRAND MAIN DASHBOARD</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:var(--black);">
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Campaign Overview</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Active Job Listings</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Insights Panel</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Total spend, ROI summary, active deals</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Open, assigned, completed jobs</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Reach, impressions, conversion data</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Influencer Tab</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">CRM and Collab History</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:12px; font-weight:600;">Export Insights Report</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Discover, filter, shortlist influencers</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Notes, past deals, relationship tags</div>
+        <div style="background:#f8f8f6; padding:12px 14px; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Export campaign report as PDF</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 05 -- JOB CENTER (CORE FEATURE -- REPLACES DEAL CENTER)
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">05 -- Job Center (Core Revenue Engine -- Job-Oriented Model)</div>
+
+    <!-- Brand side: Post a Job -->
+    <div class="col-wide">
+      <div class="node node-section">BRAND POSTS A JOB (Like a Job Listing)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Brand Clicks "Post a Job" on Dashboard</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-decision">Select Campaign / Job Type</div>
+    </div>
+
+    <!-- Service type row -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0; max-width:700px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:500; border-right:1.5px solid var(--black);">Reel Promotion</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:500; border-right:1.5px solid var(--black);">Story Shoutout</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:500; border-right:1.5px solid var(--black);">YouTube Integration</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:500;">Long-Form / Blog</div>
+    </div>
+
+    <div class="col-wide mt-8" style="margin-top:0;">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Brand Fills Campaign Configuration</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    </div>
+
+    <!-- Campaign config detail row -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0; max-width:700px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#f4f4f4; padding:10px; text-align:center; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace; border-right:1.5px solid var(--black);">Job Title and Brief</div>
+      <div style="background:#f4f4f4; padding:10px; text-align:center; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace; border-right:1.5px solid var(--black);">Timeline / Deadline</div>
+      <div style="background:#f4f4f4; padding:10px; text-align:center; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace; border-right:1.5px solid var(--black);">Deliverables Required</div>
+      <div style="background:#f4f4f4; padding:10px; text-align:center; font-size:11px; color:#555; font-family:'IBM Plex Mono',monospace;">Target Niche and Region</div>
+    </div>
+
+    <div class="col-wide mt-8" style="margin-top:0;">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Job Posted -- Visible to Matching Influencers</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    </div>
+
+    <!-- Influencer side: Apply / Assign -->
+    <div class="col-wide">
+      <div class="node node-section">INFLUENCER RECEIVES JOB (Notification + Brand Tab)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Influencer Reviews Job Details and Requirements</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Influencer Sets Service Cost / Adds Counter Terms</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-decision">Influencer Decision</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; max-width:600px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#0a0a0a; color:#fff; padding:12px 10px; text-align:center; font-size:12px; font-weight:600; border-right:1.5px solid #fff; font-family:'IBM Plex Mono',monospace; letter-spacing:0.05em;">APPLY / ACCEPT</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:12px; font-weight:500; border-right:1.5px solid var(--black);">Negotiate (Counter Offer)</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:12px; font-weight:500;">Decline</div>
+    </div>
+
+    <!-- Negotiation via Chat -->
+    <div class="col-wide mt-8" style="margin-top:0;">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Negotiation via Deal Chat (Service Cost, Terms, Timeline)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Both Parties Agree -- Terms Finalized</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-highlight">Job Assigned -- Deal Chat Section Opens Automatically</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    </div>
+
+    <!-- Chat section -->
+    <div class="chat-box" style="margin-bottom:0;">
+      <div class="chat-box-header">Deal Chat Room (Auto-Created on Job Assignment)</div>
+      <div class="chat-msg"><span class="chat-role">Brand</span>Here is the brief, assets, and posting deadline for the reel.</div>
+      <div class="chat-msg"><span class="chat-role">Influencer</span>Confirmed. I will share the draft for review by Thursday.</div>
+      <div class="chat-msg"><span class="chat-role">Brand</span>Approved. Proceed to publish.</div>
+      <div class="chat-note">All messages, shared assets, and agreements stored securely as legal proof. See Privacy Policy Sec. 4 and T&amp;C Sec. 9.</div>
+    </div>
+
+    <div class="col-wide mt-8">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Deliverables Tracking Dashboard</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-decision">Reschedule Needed?</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; max-width:420px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:12px; font-weight:500; border-right:1.5px solid var(--black);">YES -- Raise Reschedule Request (Both Parties Approve)</div>
+      <div style="background:#0a0a0a; color:#fff; padding:12px 10px; text-align:center; font-size:12px; font-weight:600; font-family:'IBM Plex Mono',monospace;">NO -- Continue</div>
+    </div>
+
+    <div class="col-wide mt-8" style="margin-top:0;">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Content Submitted and Reviewed by Brand</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-decision">Brand Satisfied with Deliverable?</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; max-width:600px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#0a0a0a; color:#fff; padding:12px 10px; text-align:center; font-size:12px; font-weight:600; border-right:1.5px solid #fff; font-family:'IBM Plex Mono',monospace;">YES -- Payment Released via CreatorDock</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:12px; font-weight:500;">NO -- Raise Support Dispute Query</div>
+    </div>
+
+    <!-- Dispute Flow -->
+    <div class="col-wide mt-8">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Support Dispute Flow: State Original Requirement + What Was Not Met</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">CreatorDock Reviews Chat Proof + Deliverable Evidence</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-decision">Dispute Resolution</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; max-width:600px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:600; border-right:1.5px solid var(--black);">Resolved -- Payment Released</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:500; border-right:1.5px solid var(--black);">Partial Refund Issued</div>
+      <div style="background:#f8f8f6; padding:12px 10px; text-align:center; font-size:11px; font-weight:500;">Escalated to Legal Team</div>
+    </div>
+
+    <!-- Rating -->
+    <div class="col-wide mt-8" style="margin-top:0;">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Both Parties Rate Each Other (1 to 5 Stars + Written Review)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-highlight">Job Completed -- Points Awarded -- Analytics Generated</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 06 -- PAYMENT FLOW (PLATFORM MEDIATED)
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">06 -- Payment Flow (All Payments via CreatorDock)</div>
+
+    <div class="col-wide">
+      <div class="node node-section">PLATFORM-MEDIATED PAYMENT SYSTEM</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Brand Deposits Job Payment Amount into Escrow (via CreatorDock Gateway)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Influencer Sets Service Cost + Platform Fee Calculated</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Negotiated Total Agreed and Locked in Chat</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Job Delivered and Approved</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">CreatorDock Releases Payment to Influencer (minus platform fee)</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-highlight">Influencer Receives Payout -- Invoice Auto-Generated</div>
+    </div>
+
+    <div class="col-center mt-16">
+      <div class="node node-note">Direct brand-to-influencer payments are NOT allowed. All funds route through CreatorDock for safety, tax compliance, and dispute protection.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 07 -- ANALYTICS + REPORT EXPORT
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">07 -- Analytics and Professional Report Export</div>
+
+    <div class="split" style="max-width:740px; margin:0 auto;">
+      <div class="split-col">
+        <div class="split-col-header">Influencer Analytics</div>
+        <div class="node node-sub" style="width:100%;">Followers Growth Over Time</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Engagement Rate by Platform</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Audience Age, Gender, Location</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Top Performing Content</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Job History and Ratings Received</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Earnings Per Deal Chart</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-accent" style="width:100%;">Export as Professional PDF Report</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Share Report Link to Brands or Publicly</div>
+      </div>
+      <div class="split-col">
+        <div class="split-col-header">Brand Analytics</div>
+        <div class="node node-sub" style="width:100%;">Total Reach per Campaign</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Impressions and Engagement Data</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">ROI Estimate per Job / Influencer</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Top Performing Influencers (by Job)</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Category Breakdown of Spend</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Conversion Funnel (Awareness to Action)</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-accent" style="width:100%;">Export as Professional PDF Report</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Share with Internal Stakeholders</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 08 -- BRAND DISCOVERY AND INFLUENCER SEARCH
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">08 -- Discovery Flows (Brand Tab / Influencer Tab)</div>
+
+    <div class="split" style="max-width:740px; margin:0 auto;">
+      <div class="split-col">
+        <div class="split-col-header">Influencer --&gt; Brand Tab</div>
+        <div class="node node-process" style="width:100%;">Open Brand Tab on Dashboard</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Browse Open Job Listings</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Filter by Niche, Budget, Type</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">View Brand Profile and History</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-process" style="width:100%;">Apply to Job or Send Interest Signal</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">See Top Creators in Your Niche Segment</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-highlight" style="width:100%;">Collab Request to Top Creator (Co-Promotion)</div>
+      </div>
+      <div class="split-col">
+        <div class="split-col-header">Brand --&gt; Influencer Tab</div>
+        <div class="node node-process" style="width:100%;">Open Influencer Tab on Dashboard</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Search Influencer Directory</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">Filter: Niche, Followers, Location, Tier, Verified</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">View Profile, Stats, Past Jobs</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-decision" style="width:100%;">Qualified Match?</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-sub" style="width:100%;">YES -- Send Direct Job Offer</div>
+        <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+        <div class="node node-highlight" style="width:100%;">Job Offer Sent -- Negotiation Begins</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 09 -- AI INTELLIGENCE LAYER
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">09 -- AI and Smart Recommendation Engine</div>
+
+    <div class="col-center">
+      <div class="node node-section">AI PROCESSING ENGINE</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Data Collection -- Social APIs + User Activity + Job History</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr; gap:0; max-width:900px; margin:0 auto; border:1.5px solid var(--black); background:var(--black);">
+      <div style="background:#f8f8f6; padding:14px 10px; text-align:center; font-size:11px; font-weight:600; border-right:1.5px solid var(--black);">Pricing Suggestion Engine</div>
+      <div style="background:#f8f8f6; padding:14px 10px; text-align:center; font-size:11px; font-weight:600; border-right:1.5px solid var(--black);">Best Posting Time</div>
+      <div style="background:#f8f8f6; padding:14px 10px; text-align:center; font-size:11px; font-weight:600; border-right:1.5px solid var(--black);">Brand-Creator Match Score</div>
+      <div style="background:#f8f8f6; padding:14px 10px; text-align:center; font-size:11px; font-weight:600; border-right:1.5px solid var(--black);">Trust Score Calculation</div>
+      <div style="background:#f8f8f6; padding:14px 10px; text-align:center; font-size:11px; font-weight:600;">Performance Prediction</div>
+    </div>
+
+    <div class="col-center mt-8" style="margin-top:12px;">
+      <div class="node node-note">Trust Score inputs: Engagement Rate + Fake Follower Detection + Job Completion Rate + Rating Average + Consistency Index</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 10 -- PUBLIC PROFILE VIEW (WHAT BRANDS SEE)
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">10 -- Public Profile View (What Brands See)</div>
+
+    <div class="col-center">
+      <div class="node node-process">Brand Opens Influencer Public Profile Link</div>
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    </div>
+
+    <div style="max-width:480px; margin:0 auto; border:1.5px solid var(--black); background:var(--black); display:flex; flex-direction:column; gap:1px;">
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">1</span>
+        Banner Carousel Widget
+      </div>
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">2</span>
+        Profile Info (Bio, Niche, Location, Rating Tier, Verified Badge)
+      </div>
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">3</span>
+        Social Stats Widget (Auto API Pull)
+      </div>
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">4</span>
+        Content Showcase (Top Reels / Videos)
+      </div>
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">5</span>
+        Audience Insights Card + Flex Earnings (if enabled)
+      </div>
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">6</span>
+        Services, Rates, and Collaboration Options
+      </div>
+      <div style="background:#f8f8f6; padding:11px 16px; font-size:12px; font-weight:500; display:flex; align-items:center; gap:8px;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#0a0a0a; color:#fff; padding:2px 6px; min-width:22px; text-align:center;">7</span>
+        Past Jobs and Ratings Received
+      </div>
+      <div style="background:#0a0a0a; padding:11px 16px; font-size:12px; font-weight:600; color:#fff; display:flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; letter-spacing:0.08em;">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; background:#fff; color:#0a0a0a; padding:2px 6px; min-width:22px; text-align:center;">8</span>
+        "Assign This Creator" -- Direct Job Offer Button
+      </div>
+    </div>
+
+    <div class="col-center mt-8" style="margin-top:0;">
+      <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <div class="node node-process">Brand Initiates Job Offer</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 11 -- FREEMIUM MODEL
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">11 -- Freemium to Premium Model</div>
+
+    <div class="freemium-grid">
+      <div class="freemium-col">
+        <div class="freemium-col-title">Free Tier (Current -- Launch Phase)</div>
+        <div class="freemium-item">Public profile with all widgets</div>
+        <div class="freemium-item">Up to 3 active job listings (brand)</div>
+        <div class="freemium-item">Up to 5 active job applications (influencer)</div>
+        <div class="freemium-item">Basic analytics dashboard</div>
+        <div class="freemium-item">Deal chat access</div>
+        <div class="freemium-item">Support dispute system</div>
+        <div class="freemium-item">Points and tier system</div>
+        <div class="freemium-item">Verification badge (one-time process)</div>
+      </div>
+      <div class="freemium-col" style="background:#0a0a0a;">
+        <div class="freemium-col-title" style="color:#fff;">Premium Tier (Paid -- Post Launch)</div>
+        <div class="freemium-item" style="color:#ccc;">Everything in Free</div>
+        <div class="freemium-item" style="color:#ccc;">Unlimited job listings and applications</div>
+        <div class="freemium-item" style="color:#ccc;">Advanced AI match recommendations</div>
+        <div class="freemium-item" style="color:#ccc;">Professional PDF report export</div>
+        <div class="freemium-item" style="color:#ccc;">Priority verification review</div>
+        <div class="freemium-item" style="color:#ccc;">Full insights suite (deep analytics)</div>
+        <div class="freemium-item" style="color:#ccc;">Dedicated support manager</div>
+        <div class="freemium-item" style="color:#ccc;">Custom branded profile URL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 12 -- COMPLETE SYSTEM GROWTH LOOP
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">12 -- Complete System Growth Loop</div>
+
+    <div class="loop-box">
+      <div class="loop-box-title">CreatorDock -- Repeating Value Loop</div>
+      <div class="loop-step"><span class="loop-num">1</span>Influencer Creates and Publishes Profile</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">2</span>Brand Posts Job -- Influencer Applies / Brand Assigns</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">3</span>Deal Chat Opens -- Negotiation and Terms Finalized</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">4</span>Job Executed -- Content Delivered</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">5</span>Payment Released via CreatorDock</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">6</span>Both Parties Rate Each Other -- Points Awarded</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">7</span>Analytics Captured -- Insights Updated</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step"><span class="loop-num">8</span>Profile Tier Upgraded -- More Visibility</div>
+      <div class="loop-arrow">|</div>
+      <div class="loop-step" style="border:1.5px solid var(--black); background:#f4f4f4; font-weight:700;"><span class="loop-num">9</span>More Jobs -- Loop Repeats</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 13 -- DATABASE ARCHITECTURE
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">13 -- Database Architecture (High Level)</div>
+
+    <div class="db-grid">
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Users</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Profiles</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Social Stats</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Jobs / Deals</div>
+
+      <div class="db-cell">id, email, role, auth_provider, plan_tier</div>
+      <div class="db-cell">bio, niche, location, links, widgets, flex_earnings</div>
+      <div class="db-cell">platform, followers, eng_rate, audience</div>
+      <div class="db-cell">brand_id, inf_id, status, type, service_cost, platform_fee</div>
+
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Campaigns</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Payments</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Chat / Messages</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Ratings</div>
+
+      <div class="db-cell">deal_id, deliverables, timeline, status, reschedule_log</div>
+      <div class="db-cell">deal_id, amount, status, payout_date, escrow_status</div>
+      <div class="db-cell">sender, receiver, thread_id, content, is_proof_locked</div>
+      <div class="db-cell">deal_id, rater_id, ratee_id, stars, review_text</div>
+
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Verification</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Points / Tiers</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Support Disputes</div>
+      <div class="db-cell" style="background:#0a0a0a; color:#fff; font-weight:700; letter-spacing:0.05em;">Brand CRM</div>
+
+      <div class="db-cell">user_id, kyc_docs, status, badge_granted_at</div>
+      <div class="db-cell">user_id, points_total, tier, history_log</div>
+      <div class="db-cell">deal_id, raised_by, reason, status, resolution</div>
+      <div class="db-cell">inf_id, brand_id, notes, collab_history, shortlisted</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <!-- ====================================================
+       SECTION 14 -- DEVELOPMENT ROADMAP
+  ==================================================== -->
+  <div class="flow-section">
+    <div class="section-header">14 -- Development Roadmap</div>
+
+    <div style="max-width:700px; margin:0 auto; display:flex; flex-direction:column; gap:12px;">
+
+      <div class="phase-section">
+        <div class="phase-header">
+          Phase 1 -- MVP
+          <span class="phase-tag">Build First</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item">Public Profile Page with Widgets</div>
+          <div class="phase-item">Social Links with Manual Stats</div>
+          <div class="phase-item">Work With Me and Job Application Button</div>
+          <div class="phase-item">Basic Job Posting Form (Brand)</div>
+          <div class="phase-item">Deal Chat (Auto-opens on Job Assign)</div>
+          <div class="phase-item">Simple Influencer and Brand Dashboard</div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header">
+          Phase 2 -- Power Features
+          <span class="phase-tag">Post-MVP</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item">Full Influencer and Brand Dashboard</div>
+          <div class="phase-item">Analytics via Social APIs</div>
+          <div class="phase-item">Job Management and Reschedule System</div>
+          <div class="phase-item">Deliverables Tracker</div>
+          <div class="phase-item">Support Dispute System</div>
+          <div class="phase-item">Rating and Points System</div>
+          <div class="phase-item">Verification Badge (KYC Flow)</div>
+          <div class="phase-item">Flex Earnings Toggle</div>
+        </div>
+      </div>
+
+      <div class="phase-section">
+        <div class="phase-header">
+          Phase 3 -- Startup Level
+          <span class="phase-tag">Scale</span>
+        </div>
+        <div class="phase-body">
+          <div class="phase-item">AI Match and Recommendation Engine</div>
+          <div class="phase-item">Full Insights and PDF Report Export</div>
+          <div class="phase-item">Brand Tab and Influencer Tab (Cross-Discovery)</div>
+          <div class="phase-item">Collab Feature (Creator to Creator)</div>
+          <div class="phase-item">Integrated Escrow Payment Gateway</div>
+          <div class="phase-item">Leaderboard by Niche and Region</div>
+          <div class="phase-item">Premium Plan and Subscription Billing</div>
+          <div class="phase-item">Trust Score System (AI-powered)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>CreatorDock</strong> -- Influencer Operating System &nbsp;|&nbsp; System Architecture Flowchart v2 &nbsp;|&nbsp; Confidential
+  </div>
+
+</div>
+</body>
+</html>

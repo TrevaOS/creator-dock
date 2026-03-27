@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorDock -- Terms and Conditions</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-100: #f4f4f4;
+    --gray-200: #e0e0e0;
+    --gray-600: #555;
+    --font-main: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  body {
+    background: #f8f8f6;
+    color: var(--black);
+    font-family: var(--font-main);
+    font-size: 13.5px;
+    line-height: 1.75;
+    padding: 56px 40px 100px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .doc-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 10px;
+  }
+  .doc-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .doc-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gray-600);
+    letter-spacing: 0.05em;
+  }
+
+  /* TOC */
+  .toc {
+    border: 1.5px solid var(--black);
+    background: var(--white);
+    padding: 20px 24px;
+    margin-bottom: 48px;
+  }
+  .toc-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .toc-item {
+    font-size: 12.5px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--gray-100);
+    display: flex;
+    gap: 12px;
+  }
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray-600);
+    min-width: 26px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 44px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .section:last-of-type { border-bottom: none; }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--black);
+  }
+  .section-body p {
+    margin-bottom: 14px;
+    color: #222;
+  }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* Sub-heading */
+  .sub-heading {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  /* List */
+  .clause-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 16px;
+  }
+  .clause-list li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 13px;
+    border-bottom: 1px solid var(--gray-100);
+    color: #333;
+    line-height: 1.6;
+  }
+  .clause-list li:last-child { border-bottom: none; }
+  .clause-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 6px;
+    height: 6px;
+    background: var(--black);
+  }
+
+  /* Highlight box */
+  .callout {
+    background: var(--black);
+    color: var(--white);
+    padding: 14px 18px;
+    font-size: 12.5px;
+    margin: 16px 0;
+    font-weight: 500;
+    border-left: 4px solid var(--white);
+  }
+  .callout.light {
+    background: var(--gray-100);
+    color: var(--black);
+    border-left: 4px solid var(--black);
+  }
+
+  /* Footer */
+  .doc-footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 2px solid var(--black);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gray-600);
+    letter-spacing: 0.1em;
+  }
+  .doc-footer strong { color: var(--black); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="doc-header">
+    <div class="doc-label">Legal Document</div>
+    <div class="doc-title">Terms and Conditions</div>
+    <div class="doc-meta">CreatorDock Platform &nbsp;|&nbsp; Effective Date: [Insert Date] &nbsp;|&nbsp; Version 1.0</div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-item"><span class="toc-num">01</span>Acceptance of Terms</div>
+    <div class="toc-item"><span class="toc-num">02</span>Who Can Use CreatorDock</div>
+    <div class="toc-item"><span class="toc-num">03</span>Account Registration and Verification</div>
+    <div class="toc-item"><span class="toc-num">04</span>Platform Roles: Influencers and Brands</div>
+    <div class="toc-item"><span class="toc-num">05</span>Job Posting, Assignment, and the Job-Oriented Model</div>
+    <div class="toc-item"><span class="toc-num">06</span>Negotiation, Deal Chat, and Agreement Formation</div>
+    <div class="toc-item"><span class="toc-num">07</span>Payment, Escrow, and Platform Fees</div>
+    <div class="toc-item"><span class="toc-num">08</span>Deliverables, Timelines, and Rescheduling</div>
+    <div class="toc-item"><span class="toc-num">09</span>Chat Data, Proof Storage, and Legal Records</div>
+    <div class="toc-item"><span class="toc-num">10</span>Ratings, Reviews, and the Points System</div>
+    <div class="toc-item"><span class="toc-num">11</span>Verified Badge Program</div>
+    <div class="toc-item"><span class="toc-num">12</span>Dispute Resolution and Support Queries</div>
+    <div class="toc-item"><span class="toc-num">13</span>Analytics, Reports, and Data Sharing</div>
+    <div class="toc-item"><span class="toc-num">14</span>Freemium and Premium Plans</div>
+    <div class="toc-item"><span class="toc-num">15</span>Collab Features (Creator-to-Creator)</div>
+    <div class="toc-item"><span class="toc-num">16</span>Flex Earnings and Public Disclosure</div>
+    <div class="toc-item"><span class="toc-num">17</span>Prohibited Conduct</div>
+    <div class="toc-item"><span class="toc-num">18</span>Intellectual Property</div>
+    <div class="toc-item"><span class="toc-num">19</span>Limitation of Liability</div>
+    <div class="toc-item"><span class="toc-num">20</span>Termination of Account</div>
+    <div class="toc-item"><span class="toc-num">21</span>Governing Law and Jurisdiction</div>
+    <div class="toc-item"><span class="toc-num">22</span>Changes to These Terms</div>
+    <div class="toc-item"><span class="toc-num">23</span>Contact Information</div>
+  </div>
+
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <div class="section-title">Acceptance of Terms</div>
+    <div class="section-body">
+      <p>By accessing, registering on, or using the CreatorDock platform (including its website, mobile application, and all related services), you confirm that you have read, understood, and agree to be legally bound by these Terms and Conditions ("Terms") and all policies incorporated herein by reference, including but not limited to the Privacy Policy.</p>
+      <p>If you do not agree to these Terms, you must immediately stop using the platform. These Terms constitute a legally binding agreement between you and CreatorDock ("we", "us", "our", "the Platform").</p>
+      <div class="callout">By clicking "Sign Up," "Create Account," or continuing to use the platform, you confirm your unconditional acceptance of these Terms.</div>
+    </div>
+  </div>
+
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <div class="section-title">Who Can Use CreatorDock</div>
+    <div class="section-body">
+      <p>You must meet the following eligibility criteria to use CreatorDock:</p>
+      <ul class="clause-list">
+        <li>You must be at least 18 years of age, or the age of legal majority in your jurisdiction, whichever is higher.</li>
+        <li>You must have the legal capacity to enter into a binding contract.</li>
+        <li>You must not have been previously suspended or banned from the platform.</li>
+        <li>You must not be located in a jurisdiction where use of this platform is prohibited by applicable law.</li>
+        <li>If registering as a Brand, you must have the authority to represent the company or organization you are registering on behalf of.</li>
+      </ul>
+      <p>CreatorDock reserves the right to verify eligibility at any time and to terminate access if the above criteria are not met.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <div class="section-title">Account Registration and Verification</div>
+    <div class="section-body">
+      <div class="sub-heading">3.1 Account Creation</div>
+      <p>You agree to provide accurate, complete, and current information during registration. You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.</p>
+      <div class="sub-heading">3.2 Verified Badge Program</div>
+      <p>CreatorDock offers an optional Verified Badge for both Influencers and Brands. Verification is conducted exclusively by CreatorDock's internal team. To apply for a Verified Badge, users must:</p>
+      <ul class="clause-list">
+        <li>Submit a formal verification request through the Settings panel.</li>
+        <li>Provide valid government-issued identity proof (for individuals) or official business registration documents (for brands).</li>
+        <li>Provide active and authentic social media profile links (for influencers).</li>
+        <li>Provide bank or payment account details for payout verification.</li>
+      </ul>
+      <p>CreatorDock will complete the review within 3 to 5 business days. Verification approval or rejection is at the sole discretion of CreatorDock. A rejection does not prevent use of the platform; users may resubmit with corrected documents.</p>
+      <div class="callout light">The Verified Badge is a trust signal only. It does not guarantee the quality of work, authenticity of all follower counts, or the outcome of any deal or job.</div>
+      <div class="sub-heading">3.3 Account Security</div>
+      <p>You are solely responsible for any unauthorized use of your account. If you believe your account has been compromised, you must notify CreatorDock immediately at [support email].</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <div class="section-title">Platform Roles: Influencers and Brands</div>
+    <div class="section-body">
+      <div class="sub-heading">4.1 Influencer Role</div>
+      <p>Influencers are individual creators who register on CreatorDock to offer content creation services, apply to brand job listings, receive assignments, and get paid through the platform. Influencers agree to:</p>
+      <ul class="clause-list">
+        <li>Maintain accurate profile information, including follower counts and engagement rates.</li>
+        <li>Only connect social media accounts that they own and control.</li>
+        <li>Deliver jobs in good faith, on time, and as agreed in the deal chat.</li>
+        <li>Not misrepresent their audience, reach, or capabilities to brands.</li>
+        <li>Comply with applicable advertising disclosure laws (e.g., marking paid promotions as #ad or #sponsored).</li>
+      </ul>
+      <div class="sub-heading">4.2 Brand Role</div>
+      <p>Brands are businesses or individuals that post job listings and hire influencers through the platform. Brands agree to:</p>
+      <ul class="clause-list">
+        <li>Provide accurate company information and campaign briefs.</li>
+        <li>Only post job listings for legitimate, lawful marketing activities.</li>
+        <li>Not request content that violates any applicable law, third-party rights, or platform policies.</li>
+        <li>Deposit payment into escrow before a job assignment is confirmed.</li>
+        <li>Review submitted deliverables within the agreed review window and respond in good faith.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <div class="section-title">Job Posting, Assignment, and the Job-Oriented Model</div>
+    <div class="section-body">
+      <p>CreatorDock operates on a job-oriented model where brands post campaign jobs similar to job listings, and influencers apply to or are directly assigned to those jobs. The key principles are:</p>
+      <div class="sub-heading">5.1 Job Posting by Brands</div>
+      <ul class="clause-list">
+        <li>Brands may post jobs specifying: job type, campaign configuration, deliverables, timeline, niche requirements, and any other relevant details.</li>
+        <li>Job listings are subject to CreatorDock review and may be removed if they violate platform policies.</li>
+        <li>Brands are responsible for the accuracy and completeness of all information in a job listing.</li>
+      </ul>
+      <div class="sub-heading">5.2 Influencer Application and Assignment</div>
+      <ul class="clause-list">
+        <li>Influencers may browse job listings via the Brand Tab on their dashboard and apply by submitting their service cost and interest.</li>
+        <li>Brands may also directly offer a job to a specific influencer via the Influencer Tab.</li>
+        <li>A job is considered "assigned" only after both parties have agreed on terms and the deal chat has been initiated.</li>
+      </ul>
+      <div class="sub-heading">5.3 Terms and Conditions Governing Each Job</div>
+      <p>Every job assignment is subject to these Terms, the Platform's Privacy Policy, and any additional terms agreed upon in the deal chat. Agreements made outside the platform (via WhatsApp, email, etc.) are not recognized or enforceable by CreatorDock and carry no platform-backed protection.</p>
+      <div class="callout">All deal terms must be agreed upon within the CreatorDock deal chat to be eligible for platform dispute protection, payment processing, and legal proof storage.</div>
+    </div>
+  </div>
+
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <div class="section-num">Section 06</div>
+    <div class="section-title">Negotiation, Deal Chat, and Agreement Formation</div>
+    <div class="section-body">
+      <p>Upon both parties showing intent to proceed with a job, a Deal Chat Room is automatically created on the platform. This chat room serves as the official negotiation and communication channel for that job.</p>
+      <div class="sub-heading">6.1 What Happens in Deal Chat</div>
+      <ul class="clause-list">
+        <li>Both parties negotiate service cost, deliverables, timelines, content guidelines, and any special requirements.</li>
+        <li>Once both parties confirm acceptance of the terms in chat, the agreement is considered legally formed.</li>
+        <li>Any assets (brand kits, reference files, documents) shared in the chat are stored by CreatorDock as part of the proof record.</li>
+      </ul>
+      <div class="sub-heading">6.2 Binding Nature of Chat Agreement</div>
+      <p>Confirmations made by either party in the deal chat (written acceptance, delivery approvals, payment requests) are treated as binding statements under these Terms. Users are advised to be careful and deliberate in their chat communications.</p>
+      <div class="sub-heading">6.3 Storage for Proof</div>
+      <p>All deal chat data is archived and may be used as evidence in case of disputes. See Section 9 and the Privacy Policy for full details on how this data is stored and accessed.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <div class="section-title">Payment, Escrow, and Platform Fees</div>
+    <div class="section-body">
+      <div class="sub-heading">7.1 Platform-Mediated Payments Only</div>
+      <p>All payments between brands and influencers must be processed exclusively through CreatorDock's payment system. Direct payments from brand to influencer outside the platform are strictly prohibited and will result in account suspension.</p>
+      <div class="sub-heading">7.2 Escrow System</div>
+      <ul class="clause-list">
+        <li>When a job is confirmed, the brand must deposit the agreed payment amount into CreatorDock's escrow account.</li>
+        <li>The funds are held securely until the job is completed and approved by the brand.</li>
+        <li>Influencers will not receive payment until the brand confirms delivery or the dispute process concludes.</li>
+      </ul>
+      <div class="sub-heading">7.3 Service Cost and Platform Fee</div>
+      <ul class="clause-list">
+        <li>Influencers set their own service cost during the negotiation phase.</li>
+        <li>CreatorDock deducts a platform service fee from the payout before releasing funds to the influencer. The current fee schedule is available on the pricing page and may be updated with notice.</li>
+        <li>Brands may be charged an additional listing or processing fee depending on their account tier.</li>
+      </ul>
+      <div class="sub-heading">7.4 Refunds</div>
+      <p>Refunds are only issued in cases where a dispute is resolved in favor of the brand, the influencer fails to deliver after repeated warnings, or technical errors result in a double charge. All refund decisions are final and at the discretion of CreatorDock.</p>
+      <div class="sub-heading">7.5 Tax Responsibility</div>
+      <p>Both influencers and brands are individually responsible for declaring and paying any applicable taxes on earnings or expenses arising from platform activity. CreatorDock is not responsible for your tax obligations and does not provide tax advice.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 8 -->
+  <div class="section">
+    <div class="section-num">Section 08</div>
+    <div class="section-title">Deliverables, Timelines, and Rescheduling</div>
+    <div class="section-body">
+      <div class="sub-heading">8.1 Agreed Deliverables</div>
+      <p>The deliverables for any job must be clearly defined in the deal chat before the job is assigned. Vague or ambiguous deliverable descriptions may result in dispute complications where CreatorDock may not be able to determine fault.</p>
+      <div class="sub-heading">8.2 Delivery Timelines</div>
+      <p>The influencer must submit deliverables within the agreed timeline. Late submissions without prior notice or an approved reschedule are a breach of these Terms and may result in partial or full non-payment.</p>
+      <div class="sub-heading">8.3 Rescheduling a Job</div>
+      <ul class="clause-list">
+        <li>Either party may raise a reschedule request through the job dashboard before the original deadline.</li>
+        <li>Rescheduling requires approval from both the influencer and the brand.</li>
+        <li>Reschedule requests are logged in the system and may be referenced in dispute proceedings.</li>
+        <li>Excessive or repeated reschedule requests without valid reason may be flagged and may affect the user's rating and points balance.</li>
+      </ul>
+      <div class="sub-heading">8.4 Brand Review Period</div>
+      <p>Upon delivery, brands have an agreed review window (as specified in the deal chat) to approve or raise concerns. If a brand does not respond within this window, the delivery will be considered accepted and payment will be released.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 9 -->
+  <div class="section">
+    <div class="section-num">Section 09</div>
+    <div class="section-title">Chat Data, Proof Storage, and Legal Records</div>
+    <div class="section-body">
+      <div class="callout">By using the deal chat feature, you expressly consent to CreatorDock storing all messages, files, and shared assets from your deal conversations for legal proof and dispute resolution purposes.</div>
+      <div class="sub-heading">9.1 What Is Stored</div>
+      <ul class="clause-list">
+        <li>All text messages between both parties in every deal chat room.</li>
+        <li>All files, images, documents, and media shared within the deal chat.</li>
+        <li>Timestamps, read receipts, and acceptance confirmations.</li>
+        <li>Any amendments to deliverables or timelines discussed in chat.</li>
+      </ul>
+      <div class="sub-heading">9.2 Why We Store This</div>
+      <p>Chat data is stored to protect both parties in the event of a dispute. CreatorDock's dispute team will review the chat as primary evidence to determine the facts of a conflict. This data ensures accountability and fair resolution.</p>
+      <div class="sub-heading">9.3 Retention Period</div>
+      <p>Deal chat data is retained for a minimum of 3 years from the date the job was completed or closed. After this period, data may be archived or deleted in accordance with our Privacy Policy.</p>
+      <div class="sub-heading">9.4 Access to Chat Data</div>
+      <p>Chat data is only accessed by CreatorDock staff in the following situations: (a) a formal dispute is raised by either party; (b) a legal request or court order is received; (c) a platform security investigation is underway. Chat data is never shared with third parties for marketing or advertising purposes.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 10 -->
+  <div class="section">
+    <div class="section-num">Section 10</div>
+    <div class="section-title">Ratings, Reviews, and the Points System</div>
+    <div class="section-body">
+      <div class="sub-heading">10.1 Post-Job Ratings</div>
+      <p>After each completed job, both the brand and the influencer are required to rate each other on a scale of 1 to 5 stars, along with an optional written review. Ratings are permanent and publicly visible on each user's profile.</p>
+      <div class="sub-heading">10.2 Honest Rating Policy</div>
+      <ul class="clause-list">
+        <li>Users must rate based on their genuine experience. Fake, coerced, or retaliatory reviews are prohibited.</li>
+        <li>Attempting to manipulate ratings (requesting or offering payment for positive reviews) will result in account suspension.</li>
+        <li>CreatorDock reserves the right to remove reviews that violate platform policies, are defamatory, or are demonstrably false.</li>
+      </ul>
+      <div class="sub-heading">10.3 Points and Tier System</div>
+      <p>CreatorDock operates a points-based reward system that determines a user's tier (Beginner, Rising, Pro, Elite). Points are earned and deducted based on platform activity as defined in the flowchart and on the platform's rewards page. CreatorDock reserves the right to modify the points structure at any time with prior notice. Points have no monetary value and cannot be exchanged for cash.</p>
+      <div class="sub-heading">10.4 Tier Benefits</div>
+      <p>Higher tiers grant users platform perks including higher job application priority, badge visibility, and access to premium features. Tiers are not a guarantee of job assignment or quality assessment by CreatorDock.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 11 -->
+  <div class="section">
+    <div class="section-num">Section 11</div>
+    <div class="section-title">Verified Badge Program</div>
+    <div class="section-body">
+      <p>The Verified Badge is a platform-issued trust indicator. It does not constitute an endorsement of the user's content, character, or professional quality by CreatorDock.</p>
+      <ul class="clause-list">
+        <li>A badge may be revoked if new information comes to light that contradicts the original verification documents.</li>
+        <li>Impersonating a verified entity or misrepresenting your verification status is strictly prohibited and may result in permanent banning and legal action.</li>
+        <li>The badge is non-transferable and linked to the specific account it was granted to.</li>
+        <li>CreatorDock may introduce paid verification tiers in future. Any such change will be communicated with adequate notice.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- SECTION 12 -->
+  <div class="section">
+    <div class="section-num">Section 12</div>
+    <div class="section-title">Dispute Resolution and Support Queries</div>
+    <div class="section-body">
+      <div class="sub-heading">12.1 Raising a Dispute</div>
+      <p>If a brand is not satisfied with the deliverables, or an influencer has not been paid as agreed, either party may raise a Support Dispute Query through the job dashboard. When raising a dispute, the user must:</p>
+      <ul class="clause-list">
+        <li>Clearly state the original requirement or agreement as understood.</li>
+        <li>Clearly state what was not fulfilled or what went wrong.</li>
+        <li>Reference specific chat messages or file exchanges as evidence.</li>
+      </ul>
+      <div class="sub-heading">12.2 Dispute Investigation</div>
+      <p>CreatorDock's support team will review all deal chat data, deliverables, and submitted evidence from both sides. The investigation process typically takes 5 to 10 business days depending on complexity.</p>
+      <div class="sub-heading">12.3 Resolution Outcomes</div>
+      <ul class="clause-list">
+        <li>Full payment released to influencer if deliverable is confirmed as meeting requirements.</li>
+        <li>Partial refund to brand if deliverable is found to be partially non-compliant.</li>
+        <li>Full refund to brand if the influencer failed to deliver or materially breached the agreement.</li>
+        <li>Escalation to legal or arbitration if a mutual resolution cannot be reached.</li>
+      </ul>
+      <div class="sub-heading">12.4 Dispute in Bad Faith</div>
+      <p>Filing a dispute without legitimate grounds, or providing false information during investigation, is a violation of these Terms and may result in account suspension and negative points deduction.</p>
+      <div class="callout light">CreatorDock's dispute resolution decisions are final within the platform context. For matters exceeding the platform's jurisdiction, users may seek legal recourse under Section 21.</div>
+    </div>
+  </div>
+
+
+  <!-- SECTION 13 -->
+  <div class="section">
+    <div class="section-num">Section 13</div>
+    <div class="section-title">Analytics, Reports, and Data Sharing</div>
+    <div class="section-body">
+      <p>CreatorDock provides influencers and brands with analytics dashboards powered by connected social APIs and platform-generated data. Users may export analytics as a Professional PDF Report.</p>
+      <div class="sub-heading">13.1 Sharing Reports</div>
+      <ul class="clause-list">
+        <li>Influencers may choose to share their analytics report link with brands or make it publicly accessible via their profile.</li>
+        <li>Brands may share campaign reports internally with stakeholders.</li>
+        <li>Reports must not be misrepresented, falsified, or used in a misleading manner to secure jobs or partnerships.</li>
+      </ul>
+      <div class="sub-heading">13.2 Accuracy of Analytics</div>
+      <p>Analytics data is pulled from connected social APIs and may not always reflect real-time or 100% accurate figures. CreatorDock is not liable for discrepancies between displayed analytics and actual platform metrics.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 14 -->
+  <div class="section">
+    <div class="section-num">Section 14</div>
+    <div class="section-title">Freemium and Premium Plans</div>
+    <div class="section-body">
+      <p>CreatorDock currently operates on a free-access model during its launch phase. All core features including job posting, job applications, deal chat, payments, ratings, disputes, and verification are available at no cost during this period.</p>
+      <div class="sub-heading">14.1 Transition to Paid Plans</div>
+      <p>After the launch phase, CreatorDock will introduce premium subscription plans for influencers and brands. Users will be notified at least 30 days before any feature becomes paywall-restricted. Paid plans will offer advanced capabilities including unlimited job listings, full analytics suites, priority support, and AI-powered match recommendations.</p>
+      <div class="sub-heading">14.2 Billing and Cancellation</div>
+      <ul class="clause-list">
+        <li>Subscription fees, once charged, are non-refundable except as required by applicable law.</li>
+        <li>You may cancel your subscription at any time; cancellation takes effect at the end of the current billing cycle.</li>
+        <li>CreatorDock reserves the right to change pricing with 30 days' notice.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- SECTION 15 -->
+  <div class="section">
+    <div class="section-num">Section 15</div>
+    <div class="section-title">Collab Features (Creator-to-Creator)</div>
+    <div class="section-body">
+      <p>CreatorDock allows influencers to discover and connect with other top creators in their niche segment for co-promotion and collaboration. These creator-to-creator collaborations are governed by the same job-oriented model and all payment, chat, dispute, and rating rules apply equally.</p>
+      <ul class="clause-list">
+        <li>One creator acts as the "initiating" party (similar to a brand) and the other as the "responding" creator.</li>
+        <li>All collab terms must be agreed upon in a deal chat room created for the collab.</li>
+        <li>CreatorDock does not take responsibility for the creative outcome of creator collaborations but will mediate disputes using the same process as brand-influencer disputes.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- SECTION 16 -->
+  <div class="section">
+    <div class="section-num">Section 16</div>
+    <div class="section-title">Flex Earnings and Public Disclosure</div>
+    <div class="section-body">
+      <p>Influencers have the option to enable "Flex Earnings" on their profile, which publicly displays their earnings summary (total earned through the platform) to visitors, including brands. This is an entirely optional and voluntary feature.</p>
+      <ul class="clause-list">
+        <li>By enabling Flex Earnings, you consent to CreatorDock displaying your earnings data on your public profile.</li>
+        <li>You may disable Flex Earnings at any time from your profile settings.</li>
+        <li>The displayed earnings are an aggregated figure and do not disclose individual deal amounts or brand identities unless you specifically choose to share that information.</li>
+        <li>CreatorDock is not responsible for how third parties may perceive or use your voluntarily disclosed earnings information.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- SECTION 17 -->
+  <div class="section">
+    <div class="section-num">Section 17</div>
+    <div class="section-title">Prohibited Conduct</div>
+    <div class="section-body">
+      <p>The following actions are strictly prohibited on CreatorDock and will result in immediate account suspension, permanent banning, and/or legal action:</p>
+      <ul class="clause-list">
+        <li>Conducting payments outside the platform (brand-to-influencer direct payments).</li>
+        <li>Posting fake, misleading, or fraudulent job listings.</li>
+        <li>Impersonating another person, brand, or verified entity.</li>
+        <li>Submitting falsified analytics, follower counts, or engagement data.</li>
+        <li>Manipulating ratings or reviews through coercion, incentives, or collusion.</li>
+        <li>Using the platform to promote illegal products, services, or content.</li>
+        <li>Sharing another user's personal or confidential information without consent.</li>
+        <li>Attempting to circumvent platform fees or verification processes.</li>
+        <li>Using automated bots, scrapers, or unauthorized scripts on the platform.</li>
+        <li>Filing false dispute claims or providing misleading evidence during investigations.</li>
+        <li>Harassing, threatening, or abusing other users through the deal chat or any platform communication tool.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- SECTION 18 -->
+  <div class="section">
+    <div class="section-num">Section 18</div>
+    <div class="section-title">Intellectual Property</div>
+    <div class="section-body">
+      <div class="sub-heading">18.1 Platform Ownership</div>
+      <p>All intellectual property related to the CreatorDock platform, including its design, codebase, logo, branding, and proprietary features, is owned by CreatorDock. You may not reproduce, distribute, or create derivative works of any platform content without written permission.</p>
+      <div class="sub-heading">18.2 Content Created for Jobs</div>
+      <p>The ownership of content created by an influencer as part of a job assignment is governed by the terms agreed in the deal chat. In the absence of any explicit agreement, the influencer retains ownership of the creative work, while the brand receives a non-exclusive, royalty-free license to use the content for the agreed promotional purpose.</p>
+      <div class="sub-heading">18.3 Your Profile Content</div>
+      <p>You retain ownership of all original content you upload to your profile. By uploading content, you grant CreatorDock a non-exclusive, royalty-free, worldwide license to display and use that content solely for the purpose of operating the platform.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 19 -->
+  <div class="section">
+    <div class="section-num">Section 19</div>
+    <div class="section-title">Limitation of Liability</div>
+    <div class="section-body">
+      <p>To the maximum extent permitted by applicable law, CreatorDock shall not be liable for:</p>
+      <ul class="clause-list">
+        <li>Any indirect, incidental, or consequential damages arising from your use of the platform.</li>
+        <li>Loss of profits, revenue, data, or business opportunities resulting from platform downtime or errors.</li>
+        <li>The actions or omissions of any influencer or brand using the platform.</li>
+        <li>The accuracy of analytics data pulled from third-party social media APIs.</li>
+        <li>Disputes between users that fall outside the platform's mediation scope.</li>
+        <li>Any content created and published by influencers as part of their jobs.</li>
+      </ul>
+      <p>CreatorDock's total cumulative liability to any user shall not exceed the total platform fees paid by that user in the 3 months preceding the event giving rise to the claim.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 20 -->
+  <div class="section">
+    <div class="section-num">Section 20</div>
+    <div class="section-title">Termination of Account</div>
+    <div class="section-body">
+      <div class="sub-heading">20.1 By You</div>
+      <p>You may deactivate your account at any time by visiting account settings. Pending payments or open disputes must be resolved before a full account closure is processed.</p>
+      <div class="sub-heading">20.2 By CreatorDock</div>
+      <p>CreatorDock may suspend or permanently terminate your account, with or without notice, if you: violate these Terms; engage in prohibited conduct; fail to meet eligibility requirements; or pose a risk to the platform's integrity or other users' safety.</p>
+      <div class="sub-heading">20.3 Effect of Termination</div>
+      <p>Upon termination, your access to the platform and all associated data is removed. Any unpaid amounts owed to you will be processed within 30 business days of account closure, subject to dispute resolution completion. Deal chat data may be retained as per Section 9 for legal compliance purposes.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 21 -->
+  <div class="section">
+    <div class="section-num">Section 21</div>
+    <div class="section-title">Governing Law and Jurisdiction</div>
+    <div class="section-body">
+      <p>These Terms shall be governed by and construed in accordance with the laws of [Insert Jurisdiction, e.g., India / State of Delaware / etc.]. Any disputes arising out of these Terms that cannot be resolved through the platform's dispute mechanism shall be subject to the exclusive jurisdiction of the courts of [Insert City/Jurisdiction].</p>
+      <p>If you are a user outside the governing jurisdiction, you agree that the laws of [jurisdiction] will apply and waive any objection to jurisdiction or venue.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 22 -->
+  <div class="section">
+    <div class="section-num">Section 22</div>
+    <div class="section-title">Changes to These Terms</div>
+    <div class="section-body">
+      <p>CreatorDock reserves the right to modify these Terms at any time. When material changes are made, we will notify you via: (a) in-app notification; (b) email to your registered address; and/or (c) a prominent notice on the website.</p>
+      <p>Continued use of the platform after the effective date of updated Terms constitutes acceptance of the revised Terms. If you do not agree to the updated Terms, you must stop using the platform.</p>
+    </div>
+  </div>
+
+
+  <!-- SECTION 23 -->
+  <div class="section">
+    <div class="section-num">Section 23</div>
+    <div class="section-title">Contact Information</div>
+    <div class="section-body">
+      <p>For any questions, concerns, or requests relating to these Terms, please contact us:</p>
+      <ul class="clause-list">
+        <li>Email: legal@creatordock.com [placeholder]</li>
+        <li>Support Portal: support.creatordock.com [placeholder]</li>
+        <li>Registered Address: [Insert Company Address]</li>
+      </ul>
+      <div class="callout light">For disputes, please use the in-platform Support Dispute system as the primary channel. Email escalation is available for unresolved platform disputes only.</div>
+    </div>
+  </div>
+
+
+  <div class="doc-footer">
+    <strong>CreatorDock</strong> &nbsp;|&nbsp; Terms and Conditions &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; Confidential -- For Internal and User Reference
+  </div>
+
+</div>
+</body>
+</html>
